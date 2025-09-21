@@ -10,5 +10,5 @@ repl = do
         case content of
             "quit" -> return()
             "q" -> return()
-            otherwise -> putStrLn (content) >> repl
+            _ -> putStrLn content >> repl
             --                  put KaitoMomota's func before the content in the paranthesis
