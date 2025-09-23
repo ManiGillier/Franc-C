@@ -1,3 +1,6 @@
+{--
+-- Ast
+
 module Lisp.DataStruct.Ast (Ast (..)) where
 
 data Ast = Symbol !String
@@ -8,4 +11,4 @@ data Ast = Symbol !String
            | Call !String ![Ast]
            | Apply !Ast ![Ast]
            | If !Ast !Ast !Ast
-           deriving (Show)
+           deriving (Show, Eq)
