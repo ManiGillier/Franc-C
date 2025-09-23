@@ -1,6 +1,3 @@
-{--
--- Ast
-
 module Lisp.DataStruct.Ast (Ast (..)) where
 
 data Ast = Symbol !String
