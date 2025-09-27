@@ -1,0 +1,30 @@
+name: Unit tests
+run-name: Testing program
+on: [push, pull_request]
+
+env:
+  REPO_SSH_URL: git@github.com:${{ github.repository }}.git
+  STACK_ROOT: /tmp/stack-root
+
+jobs:
+  run_tests:
+    name: run_tests
+    if: ${{ env.MIRROR_URL != env.REPO_SSH_URL }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: checkout
+        name: Checkout
+        uses: actions/checkout@v4
+      - id: tests_run
+        name: Run make tests_run
+        timeout-minutes: 15
+        run: |
+          make tests_run STACK_ROOT=$STACK_ROOT
+      - id: compile
+        name: Compilation
+        run: |
+          make STACK_ROOT=$STACK_ROOT
+      - id: functional_tests_run
+        name: Run lisp_tester.py
+        run: |
+          python3 lisp_tester.py
