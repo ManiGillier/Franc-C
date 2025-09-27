@@ -26,4 +26,4 @@ jobs:
       - id: functional_tests_run
         name: Run lisp_tester.py
         run: |
-          python3 lisp_tester.py
+          python3 list/lisp_tester.py
