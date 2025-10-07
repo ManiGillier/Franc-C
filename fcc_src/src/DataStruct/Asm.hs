@@ -5,14 +5,15 @@ module DataStruct.Asm (Asm
                       , VariableName
                       , Addr
                       ) where
+
 import Data.Word (Word8)
 import Data.Char (ord)
-import Data.Bits (testBit)
+import Data.Int (Int64)
 
 type LabelName = String
 type VariableName = String
 
-type Addr = Int
+type Addr = Int64
 
 data Value =
   StackPos !Int
@@ -26,7 +27,7 @@ data Instruction =
   -- Label definition (bin output = [])
   Label !LabelName
   -- Unary
-  | DataInt !Int
+  | DataInt !Int64
   | DataString !String
   | BinNot
   | BoolNot
@@ -52,16 +53,16 @@ data Instruction =
   | Diff
   | Is
   -- Push (Push 4 byte to the stack)
-  | PushValue !Int
-  | PushGlobAddr !Int
-  | PushRelAddr !Int
+  | PushValue !Int64
+  | PushGlobAddr !Int64
+  | PushRelAddr !Int64
   | PushLabel !LabelName -- Same bytecode as PushRelAddr
   | PushFromStackPtrRel !Addr -- Push the value stored here
   -- Pop (Pop 4 bytes from the stack)
   | PopToStackPtrRel !Addr -- Pop and set to the address :D
   | PopEmpty
   -- Stack writing
-  | WriteToStackPtrRel !Addr !Int -- Write Int to stack ptr + Addr
+  | WriteToStackPtrRel !Addr !Int64 -- Write Int to stack ptr + Addr
   -- Both
   | Dupl -- Duplicates last stack entry
   -- Function (modified stack)
@@ -81,15 +82,15 @@ type Asm = [Instruction]
 displayInstruction :: Instruction -> String
 displayInstruction = show
 
-setAddressToLabel :: [Instruction] -> Int -> [(String, Word8)]
+setAddressToLabel :: [Instruction] -> Int64 -> [(String, Int64)]
 setAddressToLabel [] _ = []
 setAddressToLabel ((Label labelName):xs) n =
-     [(labelName, fromIntegral n)] ++ setAddressToLabel xs (n + 1)
+     [(labelName, n)] ++ setAddressToLabel xs (n + 1)
 setAddressToLabel (_:xs) n = setAddressToLabel xs n
 
-getAddressLabel :: String -> [(String, Word8)] -> Word8
+getAddressLabel :: String -> [(String, Int64)] -> Int64
 -- TODO: Error here label not found
-getAddressLabel _ [] = (255) 
+getAddressLabel _ [] = (-1) 
 getAddressLabel name ((x, y):xs)
     | name == x = y
     | otherwise = getAddressLabel name xs
@@ -97,23 +98,64 @@ getAddressLabel name ((x, y):xs)
 instructionEnd :: [Word8]
 instructionEnd = [0x0]
 
-intToBits :: Int -> [Word8]
-intToBits n = [ if testBit n i then 1 else 0 | i <- [63,62..0] ]
+intTo8Bytes :: Int64 -> [Word8]
+intTo8Bytes n = [ fromIntegral ((n `div` (256 ^ i)) `mod` 256) | i <- [7,6..0] ]
 
 stringWord8 :: String -> [Word8]
 stringWord8 str = map (fromIntegral . ord) str
 
-instructionToByteCode :: [(String, Word8)] -> Instruction -> [Word8]
+instructionToByteCode :: [(String, Int64)] -> Instruction -> [Word8]
 instructionToByteCode _ (DataInt val) = 
-    [0x1] ++ intToBits val ++ instructionEnd
+    [1] ++ intTo8Bytes val
 instructionToByteCode _ (DataString str) = 
-    [0x2] ++ stringWord8 str ++ instructionEnd
+    [2] ++ stringWord8 str ++ instructionEnd
 instructionToByteCode _ (BinNot) = 
-    [0x03] ++ instructionEnd
+    [3] ++ instructionEnd
+instructionToByteCode _ (BoolNot) = [4] ++ instructionEnd
+instructionToByteCode _ (Negate) = [5] ++ instructionEnd
+instructionToByteCode _ (BinAnd) = [6] ++ instructionEnd
+instructionToByteCode _ (BinOr) = [7] ++ instructionEnd
+instructionToByteCode _ (BoolAnd) = [8] ++ instructionEnd
+instructionToByteCode _ (BoolOr) = [9] ++ instructionEnd
+instructionToByteCode _ (Xor) = [10] ++ instructionEnd
+instructionToByteCode _ (BitShiftLeft) = [11] ++ instructionEnd
+instructionToByteCode _ (BitShiftRight) = [12] ++ instructionEnd
+instructionToByteCode _ (Add) = [13] ++ instructionEnd
+instructionToByteCode _ (Sub) = [14] ++ instructionEnd
+instructionToByteCode _ (Mult) = [15] ++ instructionEnd
+instructionToByteCode _ (Div) = [16] ++ instructionEnd
+instructionToByteCode _ (Mod) = [17] ++ instructionEnd
+instructionToByteCode _ (Gt ) = [18] ++ instructionEnd
+instructionToByteCode _ (Ge ) = [19] ++ instructionEnd
+instructionToByteCode _ (Lt ) = [20] ++ instructionEnd
+instructionToByteCode _ (Le ) = [21] ++ instructionEnd
+instructionToByteCode _ (Eq) = [22] ++ instructionEnd
+instructionToByteCode _ (Diff) = [23] ++ instructionEnd
+instructionToByteCode _ (Is) = [24] ++ instructionEnd
+instructionToByteCode _ (PushValue addr) = [89] ++ intTo8Bytes addr
+instructionToByteCode _ (PushGlobAddr addr) = [90] ++ intTo8Bytes addr
+instructionToByteCode _ (PushRelAddr addr) = [91] ++ intTo8Bytes addr
+instructionToByteCode labAddrs (PushLabel labName) =
+    [28] ++ intTo8Bytes (getAddressLabel labName labAddrs)
+instructionToByteCode _ (PushFromStackPtrRel addr) = [29] ++ intTo8Bytes addr
+instructionToByteCode _ (PopToStackPtrRel addr) = [30] ++ intTo8Bytes addr
+instructionToByteCode _ (PopEmpty) = [31] ++ instructionEnd
+instructionToByteCode _ (WriteToStackPtrRel addr val) =
+    [96] ++ intTo8Bytes addr ++ intTo8Bytes val
+instructionToByteCode _ (Dupl) = [33] ++ instructionEnd
+instructionToByteCode _ (Call) = [34] ++ instructionEnd
+instructionToByteCode _ (Ret) = [35] ++ instructionEnd
+instructionToByteCode _ (Jmp) = [36] ++ instructionEnd
+instructionToByteCode _ (Zjmp) = [37] ++ instructionEnd
+instructionToByteCode _ (Aff) = [38] ++ instructionEnd
 instructionToByteCode _ _ = []
 
-asmToBytecode :: [(String, Word8)] -> [Instruction] -> [Word8]
-asmToBytecode labelAddr xs = concatMap (instructionToByteCode labelAddr) xs
+-- Take list of (key,value) label name & address,
+-- list of instructions and return magic number + list of byte
+asmToBytecode :: [(String, Int64)] -> [Instruction] -> [Word8]
+asmToBytecode labelAddr xs =
+    [0x45, 0xc, 0x45, 0xc] ++ 
+    concatMap (instructionToByteCode labelAddr) xs
 
 test :: [Instruction]
 test = [
