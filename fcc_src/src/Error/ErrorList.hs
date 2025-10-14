@@ -1,0 +1,20 @@
+module Error.ErrorList
+  ( ukVarErr
+  , supportErr
+  , alreadyDefVarErr
+  , alreadyDefFuncErr
+) where
+
+import Error.MaybeError (ErrorType)
+
+ukVarErr :: ErrorType
+ukVarErr = "Unknown variable"
+
+supportErr :: ErrorType
+supportErr = "Unsupported type"
+
+alreadyDefVarErr :: ErrorType
+alreadyDefVarErr = "Redefinition of variable"
+
+alreadyDefFuncErr :: ErrorType
+alreadyDefFuncErr = "Redefinition of function"
