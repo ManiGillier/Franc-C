@@ -1,4 +1,4 @@
-module Compiler.FileToBytecode (fileToByteCode) where
+module FileOpening.FileToBytecode (fileToByteCode) where
 
 import qualified Data.ByteString as B
 import Data.Word
