@@ -1,0 +1,13 @@
+module VM.Instructions.IO (handleAff) where 
+
+import VM.Types
+import VM.Utils.Conversion
+import VM.Stack
+import Data.Char
+
+handleAff :: VMState -> (Char, VMState)
+handleAff state =
+    let val = chr $ fromIntegral $ bytesToInt64 (take bits64 (vmStack state))
+        newStack = popStack (vmStack state)
+        newState = state { vmPC = nextIns (vmPC state), vmStack = newStack }
+    in (val, newState)
