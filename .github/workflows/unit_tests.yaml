@@ -14,7 +14,7 @@ env:
 jobs:
   run_tests:
     name: run_tests
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
       - id: checkout
         name: Checkout
