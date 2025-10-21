@@ -1,6 +1,11 @@
 name: Compilation
 run-name: Checking compilation
-on: [push, pull_request]
+on:
+  pull_request:
+    types:
+      - opened
+    branches:
+      - dev
 
 env:
   EXECUTABLES: glados,fcc,fcvm
@@ -10,7 +15,7 @@ env:
 jobs:
   check_program_compilation:
     name: check_program_compilation
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
       - id: checkout
         name: Checkout
