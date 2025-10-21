@@ -1,6 +1,11 @@
 name: Unit tests
 run-name: Testing program
-on: [push, pull_request]
+on:
+  pull_request:
+    types:
+      - opened
+    branches:
+      - dev
 
 env:
   REPO_SSH_URL: git@github.com:${{ github.repository }}.git
@@ -9,7 +14,7 @@ env:
 jobs:
   run_tests:
     name: run_tests
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
       - id: checkout
         name: Checkout
