@@ -1,11 +1,9 @@
 name: Unit tests
 run-name: Testing program
 on:
-  pull_request:
-    types:
-      - opened
+  push:
     branches:
-      - dev
+      - main
 
 env:
   REPO_SSH_URL: git@github.com:${{ github.repository }}.git
