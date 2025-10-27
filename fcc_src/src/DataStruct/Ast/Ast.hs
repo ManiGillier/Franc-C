@@ -10,11 +10,14 @@ module DataStruct.Ast.Ast (Ast (..)
                           , FunctionDef (..)
                           , MainFunctionDef (..)
                           , CombinedAst (..)
+                          , IsReturning
                           ) where
 
-import qualified DataStruct.Ast.Variable as Var (VariableValue (..)
-                                                , VariableName
-                               , VariableDef (..), ReturnType (..), FuncParam)
+import qualified DataStruct.Ast.Variable as Var ( VariableName
+                                                , VariableDef (..)
+                                                , FuncParam
+                                                )
+import Data.Int (Int64)
 
 type FunctionName = String
 
@@ -26,7 +29,7 @@ data BinaryOperator =
   | Xor | BitShiftLeft | BitShiftRight
   | Add | Sub | Multiplication | Division | Modulo
   | Superior | SuperiorOrEq | Inferior | InferiorOrEq
-  | Equals | Is | Different
+  | Equals | Different
   deriving (Eq, Show)
 
 data Operation =
@@ -35,7 +38,7 @@ data Operation =
   deriving (Eq, Show)
 
 data Computable =
-  Value Var.VariableValue
+  Value Int64
   | Operation Operation
   | Variable Var.VariableName
   deriving (Eq, Show)
@@ -50,11 +53,14 @@ data FunctionBodyContent =
   | Loop Condition FunctionBody
   | Return Computable
   | Show Computable
+  | ShowStr String
   deriving (Eq, Show)
 
 type FunctionBody = [FunctionBodyContent]
 
-data FunctionDef = Function FunctionName Var.ReturnType
+type IsReturning = Bool
+
+data FunctionDef = Function FunctionName IsReturning
   [Var.FuncParam] [Var.VariableDef] FunctionBody
   deriving (Eq, Show)
 

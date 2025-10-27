@@ -3,7 +3,10 @@ run-name: Testing program
 on:
   push:
     branches:
-      - main
+      - dev
+  pull_requests:
+    branches:
+      - dev
 
 env:
   REPO_SSH_URL: git@github.com:${{ github.repository }}.git
