@@ -1,7 +1,7 @@
 module Tests.Compiler.FunctionBody (functionBodyTest) where
 import Test.HUnit (Test (TestList), (~:), (~?=))
 import Compiler.FunctionBody (compileFuncBody)
-import Compiler.Type (baseContext, Context (Context), f2c)
+import Compiler.Type (baseContext, Context (Context), f2c, f2cf)
 import Error.MaybeError (MaybeError(..))
 import DataStruct.Asm as Asm
 import DataStruct.Ast.Ast as Ast
@@ -28,7 +28,7 @@ functionBodyTest = TestList
    [Show v] ~?= Correct (baseContext, [v',Aff])
  , "Invoke" ~: compileFuncBody baseContext
    [Invoke "f" [v] Nothing]
-   ~?= Correct ((Context [] 0 [] $ f2c ["f"]),
+   ~?= Correct ((Context [] 0 [] $ f2cf ["f"]),
                 [ v',PushValue 0, PushLabel "func_f", Call
                 , PopEmpty, PopEmpty])
  , "Invoke with assign" ~: compileFuncBody
@@ -43,7 +43,7 @@ functionBodyTest = TestList
    ~?= Error ukVarErr "x"
  , "Invoke with args" ~: compileFuncBody baseContext
    [Invoke "f" [v, vi 41, vi 40] Nothing]
-   ~?= Correct ((Context [] 0 [] $ f2c ["f"]),
+   ~?= Correct ((Context [] 0 [] $ f2cf ["f"]),
                 [ vi' 40 -- last arg
                 , vi' 41 -- middle arg
                 , v' -- first arg
