@@ -1,0 +1,36 @@
+name: Release
+run-name: Creating release
+on:
+  push:
+    tags:
+      - 'v*'
+
+env:
+  EXECUTABLES: glados,fcc,fcvm
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Create Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - id: setup
+        name: Install stack
+        uses: haskell-actions/setup@v2
+        with:
+          ghc-version: '9.10.2'
+          enable-stack: true
+          stack-version: 'latest'
+      - id: compile
+        timeout-minutes: 45
+        name: Compilation
+        run: |
+          make
+      - name: Create Release
+        uses: ncipollo/release-action@v1
+        with:
+          artifacts: ${{ env.EXECUTABLES }}

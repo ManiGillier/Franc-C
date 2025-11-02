@@ -8,10 +8,6 @@ on:
     branches:
       - dev
 
-env:
-  REPO_SSH_URL: git@github.com:${{ github.repository }}.git
-  STACK_ROOT: /tmp/stack-root
-
 jobs:
   run_tests:
     name: run_tests
@@ -20,15 +16,22 @@ jobs:
       - id: checkout
         name: Checkout
         uses: actions/checkout@v4
+      - id: setup
+        name: Install stack
+        uses: haskell-actions/setup@v2
+        with:
+          ghc-version: '9.10.2'
+          enable-stack: true
+          stack-version: 'latest'
       - id: tests_run
         name: Run make tests_run
-        timeout-minutes: 15
+        timeout-minutes: 45
         run: |
-          make tests_run STACK_ROOT=$STACK_ROOT
+          make tests_run
       - id: compile
         name: Compilation
         run: |
-          make STACK_ROOT=$STACK_ROOT
+          make
       - id: functional_tests_run_lisp
         name: Run lisp_tester.py
         run: |

@@ -18,9 +18,9 @@ The execution is managed with full error feedback and recursivity implementation
 ## Testing
 We've used unit test using hUnit and functional test using Python to cover as much possibilities as possible.
 ## CI/CD
-The CI test for compilation, coding-style compliance and full unit and functional 
+The CI test for compilation and full unit and functional 
 test coverage.  
-The CD is used to create a release on the base and mirror repo.  
+The CD is used to create a release on the repo.  
 It is triggered
 whenever a tag starting in v (example v1.0.0) is pushed and the CI is validated.
 ## Errors

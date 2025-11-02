@@ -7,8 +7,6 @@ on:
 
 env:
   EXECUTABLES: glados,fcc,fcvm
-  REPO_SSH_URL: git@github.com:${{ github.repository }}.git
-  STACK_ROOT: /tmp/stack-root
 
 jobs:
   check_program_compilation:
@@ -18,11 +16,18 @@ jobs:
       - id: checkout
         name: Checkout
         uses: actions/checkout@v4
+      - id: setup
+        name: Install stack
+        uses: haskell-actions/setup@v2
+        with:
+          ghc-version: '9.10.2'
+          enable-stack: true
+          stack-version: 'latest'
       - id: compile
-        timeout-minutes: 15
+        timeout-minutes: 45
         name: Compilation
         run: |
-          make STACK_ROOT=$STACK_ROOT
+          make
       - id: clean
         name: Clean
         run: |
