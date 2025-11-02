@@ -21,11 +21,11 @@ In this project, we built five different things.
 
 # Authors
 
-Mani Gillier
-KaitoMomota
-Hugo Poggetti
-Aymerick Soual
-Maxime Huet
+- Mani Gillier
+- KaitoMomota
+- Hugo Poggetti
+- Aymerick Soual
+- Maxime Huet
 
 # Documentation
 
