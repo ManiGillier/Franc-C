@@ -1,4 +1,4 @@
-.TH "TGPD: The GLADOS Project Documentation" "1" 
+.TH "FCPD: Franc C Project Documentation" "1" 
 .SH "Other documentations"
 .IP \(em 4
 index.html \fBat\fP \fISingle page documentation\fP
@@ -10,7 +10,7 @@ index.info \fBat\fP \fIInfo page (info -f index.info)\fP
 index.man \fBat\fP \fIMan page (man -l index.man)\fP
 .SH "Introduction"
 .PP
-The glados is a project where five people decided to build a new programming language.
+The Franc C is a project where five people decided to build a new programming language.
 
 .PP
 Who never had problems with a programming language ?
@@ -35,6 +35,10 @@ The Franc C Compiler, a tool used to compile Franc C Reference code into a Franc
 The Franc C Virtual Machine, a tool used to run Franc C Program on any computer.
 .IP \(em 4
 The Larousse, a library of Franc C Reference code used to help Franc C programmers with some basic utilitarian functions
+
+.PP
+We chose to implement everything in the Haskell programming language, because it offers great parsing capabilities and perfect security.
+The functionnal paradigm is perfect for a compiler implementation as all cases must be treated, and it is easy to test with the HUnit testing library.
 .SH "Franc C reference"
 .SS "Motives"
 .IP \(em 4
@@ -1850,27 +1854,27 @@ and demonstrate its verbose syntax, and acts as a test suite for the
 l l l l .
 Functions	Parameters	Description	Benchmark*
 _
-https://github.com/ManiGillier/glados/blob/dev/larousse/additionner/additionner.fr \fBat\fP \fI\fIadditionner\fP\fP	\fInombre\fP, \fIsecond_nombre\fP	Returns \fInombre + second_nombre\fP.	0.086s
-https://github.com/ManiGillier/glados/blob/dev/larousse/afficher_nombre/afficher_nombre.fr \fBat\fP \fI\fIafficher_nombre\fP\fP	\fInombre\fP	Displays in the standard output the number \fInombre\fP.	0.067s
-https://github.com/ManiGillier/glados/blob/dev/larousse/carr%C3%A9_de/carr%C3%A9_de.fr \fBat\fP \fI\fIcarré_de\fP\fP	\fInombre\fP	Returns \fInombre * nombre\fP.	0.074s
-https://github.com/ManiGillier/glados/blob/dev/larousse/diviser/diviser.fr \fBat\fP \fI\fIdiviser\fP\fP	\fInombre\fP, \fIsecond_nombre\fP	Returns \fInombre / second_nombre\fP.	0.060s
-https://github.com/ManiGillier/glados/blob/dev/larousse/douze/douze.fr \fBat\fP \fI\fIdouze\fP\fP	\fInombre\fP	Returns \fInombre / 12\fP if \fInombre\fP is multiple of 12, otherwise \fI\-1\fP.	0.069s
-https://github.com/ManiGillier/glados/blob/dev/larousse/est_en_majuscule/est_en_majuscule.fr \fBat\fP \fI\fIest_en_majuscule\fP\fP	\fInombre\fP	Returns \fI1\fP if \fInombre\fP is an uppercase letter, otherwise \fI0\fP.	0.063s
-https://github.com/ManiGillier/glados/blob/dev/larousse/est_en_minuscule/est_en_minuscule.fr \fBat\fP \fI\fIest_en_minuscule\fP\fP	\fInombre\fP	Returns \fI1\fP if \fInombre\fP is a lowercase letter, otherwise \fI0\fP.	0.060s
-https://github.com/ManiGillier/glados/blob/dev/larousse/est_n%C3%A9gatif/est_n%C3%A9gatif.fr \fBat\fP \fI\fIest_négatif\fP\fP	\fInombre\fP	Returns \fI1\fP if \fInombre\fP is negative, otherwise \fI0\fP.	0.070s
-https://github.com/ManiGillier/glados/blob/dev/larousse/est_premier/est_premier.fr \fBat\fP \fI\fIest_premier\fP\fP	\fInombre\fP	Returns \fI1\fP if \fInombre\fP is a prime number, otherwise \fI0\fP.	0.051s
-https://github.com/ManiGillier/glados/blob/dev/larousse/fizzbuzz/fizzbuzz.fr \fBat\fP \fI\fIfizzbuzz\fP\fP	\fInombre\fP	Displays « Fizz » if \fInombre\fP is multiple of 3, « Buzz » if multiple of 5, and « FizzBuzz » if multiple of both, otherwise displays \fInombre\fP.	0.056s
-https://github.com/ManiGillier/glados/blob/dev/larousse/imprimer_peigne/imprimer_peigne.fr \fBat\fP \fI\fIimprimer_peigne\fP\fP	-	Displays in ascending order all the smallest numbers composed of three digits.	0.220s
-https://github.com/ManiGillier/glados/blob/dev/larousse/imprimer_peigne_2/imprimer_peigne_2.fr \fBat\fP \fI\fIimprimer_peigne_2\fP\fP	-	Displays in ascending order all the smallest numbers composed of four digits.	8.481s
-https://github.com/ManiGillier/glados/blob/dev/larousse/imprimer_peigne_nombre/imprimer_peigne_nombre.fr \fBat\fP \fI\fIimprimer_peigne_nombre\fP\fP	\fInombre\fP	Displays in ascending order all the smallest numbers composed of \fInombre\fP digits.	Depends
-https://github.com/ManiGillier/glados/blob/dev/larousse/max/max.fr \fBat\fP \fI\fImax\fP\fP	\fInombre\fP, \fIsecond_nombre\fP	Returns \fInombre\fP if \fInombre\fP is superior than \fIsecond_nombre\fP, otherwise \fIsecond_nombre\fP.	0.060s
-https://github.com/ManiGillier/glados/blob/dev/larousse/min/min.fr \fBat\fP \fI\fImin\fP\fP	\fInombre\fP, \fIsecond_nombre\fP	Returns \fIsecond_nombre\fP if \fInombre\fP is superior than \fIsecond_nombre\fP, otherwise \fInombre\fP.	0.092s
-https://github.com/ManiGillier/glados/blob/dev/larousse/multiplier/multiplier.fr \fBat\fP \fI\fImultiplier\fP\fP	\fInombre\fP, \fIsecond_nombre\fP	Returns \fInombre * second_nombre\fP.	0.065s
-https://github.com/ManiGillier/glados/blob/dev/larousse/prochain_premier/prochain_premier.fr \fBat\fP \fI\fIprochain_premier\fP\fP	\fInombre\fP	Returns the first prime number greater than \fInombre\fP.	0.072s
-https://github.com/ManiGillier/glados/blob/dev/larousse/pr%C3%A9c%C3%A9dent/pr%C3%A9c%C3%A9dent.fr \fBat\fP \fI\fIprécedent\fP\fP	\fInombre\fP	Returns \fInombre \- 1\fP.	0.069s
-https://github.com/ManiGillier/glados/blob/dev/larousse/racine_carr%C3%A9_de/racine_carr%C3%A9_de.fr \fBat\fP \fI\fIracine_carré_de\fP\fP	\fInombre\fP	Returns the integer square root of \fInombre\fP.	0.070s
-https://github.com/ManiGillier/glados/blob/dev/larousse/soustraire/soustraire.fr \fBat\fP \fI\fIsoustraire\fP\fP	\fInombre\fP, \fIsecond_nombre\fP	Returns \fInombre \- second_nombre\fP.	0.090s
-https://github.com/ManiGillier/glados/blob/dev/larousse/suivant/suivant.fr \fBat\fP \fI\fIsuivant\fP\fP	\fInombre\fP	Returns \fInombre + 1\fP.	0.065s
+https://github.com/ManiGillier/Franc-C/blob/dev/larousse/additionner/additionner.fr \fBat\fP \fI\fIadditionner\fP\fP	\fInombre\fP, \fIsecond_nombre\fP	Returns \fInombre + second_nombre\fP.	0.086s
+https://github.com/ManiGillier/Franc-C/blob/dev/larousse/afficher_nombre/afficher_nombre.fr \fBat\fP \fI\fIafficher_nombre\fP\fP	\fInombre\fP	Displays in the standard output the number \fInombre\fP.	0.067s
+https://github.com/ManiGillier/Franc-C/blob/dev/larousse/carr%C3%A9_de/carr%C3%A9_de.fr \fBat\fP \fI\fIcarré_de\fP\fP	\fInombre\fP	Returns \fInombre * nombre\fP.	0.074s
+https://github.com/ManiGillier/Franc-C/blob/dev/larousse/diviser/diviser.fr \fBat\fP \fI\fIdiviser\fP\fP	\fInombre\fP, \fIsecond_nombre\fP	Returns \fInombre / second_nombre\fP.	0.060s
+https://github.com/ManiGillier/Franc-C/blob/dev/larousse/douze/douze.fr \fBat\fP \fI\fIdouze\fP\fP	\fInombre\fP	Returns \fInombre / 12\fP if \fInombre\fP is multiple of 12, otherwise \fI\-1\fP.	0.069s
+https://github.com/ManiGillier/Franc-C/blob/dev/larousse/est_en_majuscule/est_en_majuscule.fr \fBat\fP \fI\fIest_en_majuscule\fP\fP	\fInombre\fP	Returns \fI1\fP if \fInombre\fP is an uppercase letter, otherwise \fI0\fP.	0.063s
+https://github.com/ManiGillier/Franc-C/blob/dev/larousse/est_en_minuscule/est_en_minuscule.fr \fBat\fP \fI\fIest_en_minuscule\fP\fP	\fInombre\fP	Returns \fI1\fP if \fInombre\fP is a lowercase letter, otherwise \fI0\fP.	0.060s
+https://github.com/ManiGillier/Franc-C/blob/dev/larousse/est_n%C3%A9gatif/est_n%C3%A9gatif.fr \fBat\fP \fI\fIest_négatif\fP\fP	\fInombre\fP	Returns \fI1\fP if \fInombre\fP is negative, otherwise \fI0\fP.	0.070s
+https://github.com/ManiGillier/Franc-C/blob/dev/larousse/est_premier/est_premier.fr \fBat\fP \fI\fIest_premier\fP\fP	\fInombre\fP	Returns \fI1\fP if \fInombre\fP is a prime number, otherwise \fI0\fP.	0.051s
+https://github.com/ManiGillier/Franc-C/blob/dev/larousse/fizzbuzz/fizzbuzz.fr \fBat\fP \fI\fIfizzbuzz\fP\fP	\fInombre\fP	Displays « Fizz » if \fInombre\fP is multiple of 3, « Buzz » if multiple of 5, and « FizzBuzz » if multiple of both, otherwise displays \fInombre\fP.	0.056s
+https://github.com/ManiGillier/Franc-C/blob/dev/larousse/imprimer_peigne/imprimer_peigne.fr \fBat\fP \fI\fIimprimer_peigne\fP\fP	-	Displays in ascending order all the smallest numbers composed of three digits.	0.220s
+https://github.com/ManiGillier/Franc-C/blob/dev/larousse/imprimer_peigne_2/imprimer_peigne_2.fr \fBat\fP \fI\fIimprimer_peigne_2\fP\fP	-	Displays in ascending order all the smallest numbers composed of four digits.	8.481s
+https://github.com/ManiGillier/Franc-C/blob/dev/larousse/imprimer_peigne_nombre/imprimer_peigne_nombre.fr \fBat\fP \fI\fIimprimer_peigne_nombre\fP\fP	\fInombre\fP	Displays in ascending order all the smallest numbers composed of \fInombre\fP digits.	Depends
+https://github.com/ManiGillier/Franc-C/blob/dev/larousse/max/max.fr \fBat\fP \fI\fImax\fP\fP	\fInombre\fP, \fIsecond_nombre\fP	Returns \fInombre\fP if \fInombre\fP is superior than \fIsecond_nombre\fP, otherwise \fIsecond_nombre\fP.	0.060s
+https://github.com/ManiGillier/Franc-C/blob/dev/larousse/min/min.fr \fBat\fP \fI\fImin\fP\fP	\fInombre\fP, \fIsecond_nombre\fP	Returns \fIsecond_nombre\fP if \fInombre\fP is superior than \fIsecond_nombre\fP, otherwise \fInombre\fP.	0.092s
+https://github.com/ManiGillier/Franc-C/blob/dev/larousse/multiplier/multiplier.fr \fBat\fP \fI\fImultiplier\fP\fP	\fInombre\fP, \fIsecond_nombre\fP	Returns \fInombre * second_nombre\fP.	0.065s
+https://github.com/ManiGillier/Franc-C/blob/dev/larousse/prochain_premier/prochain_premier.fr \fBat\fP \fI\fIprochain_premier\fP\fP	\fInombre\fP	Returns the first prime number greater than \fInombre\fP.	0.072s
+https://github.com/ManiGillier/Franc-C/blob/dev/larousse/pr%C3%A9c%C3%A9dent/pr%C3%A9c%C3%A9dent.fr \fBat\fP \fI\fIprécedent\fP\fP	\fInombre\fP	Returns \fInombre \- 1\fP.	0.069s
+https://github.com/ManiGillier/Franc-C/blob/dev/larousse/racine_carr%C3%A9_de/racine_carr%C3%A9_de.fr \fBat\fP \fI\fIracine_carré_de\fP\fP	\fInombre\fP	Returns the integer square root of \fInombre\fP.	0.070s
+https://github.com/ManiGillier/Franc-C/blob/dev/larousse/soustraire/soustraire.fr \fBat\fP \fI\fIsoustraire\fP\fP	\fInombre\fP, \fIsecond_nombre\fP	Returns \fInombre \- second_nombre\fP.	0.090s
+https://github.com/ManiGillier/Franc-C/blob/dev/larousse/suivant/suivant.fr \fBat\fP \fI\fIsuivant\fP\fP	\fInombre\fP	Returns \fInombre + 1\fP.	0.065s
 .TE
 .TB ""
 

@@ -2,14 +2,14 @@ This is index.info, produced by makeinfo version 7.2 from index.texi.
 
 INFO-DIR-SECTION Misc
 START-INFO-DIR-ENTRY
-* (index).              TGPD: The GLADOS Project Documentation.
+* (index).              FCPD: Franc C Project Documentation.
 END-INFO-DIR-ENTRY
 
 
 File: index.info,  Node: Top,  Next: Other documentations,  Up: (dir)
 
-TGPD: The GLADOS Project Documentation
-**************************************
+FCPD: Franc C Project Documentation
+***********************************
 
 * Menu:
 
@@ -162,7 +162,7 @@ File: index.info,  Node: Introduction,  Next: Franc C reference,  Prev: Other do
 2 Introduction
 **************
 
-The glados is a project where five people decided
+The Franc C is a project where five people decided
 to build a new programming language.
 
    Who never had problems with a programming language ?  Who never
@@ -184,6 +184,12 @@ with a litteral french syntax.
      any computer.
    • The Larousse, a library of Franc C Reference code used to help
      Franc C programmers with some basic utilitarian functions
+
+   We chose to implement everything in the Haskell programming language,
+because it offers great parsing capabilities and perfect security.  The
+functionnal paradigm is perfect for a compiler implementation as all
+cases must be treated, and it is easy to test with the HUnit testing
+library.
 
 
 File: index.info,  Node: Franc C reference,  Next: Bytecode reference,  Prev: Introduction,  Up: Top
@@ -1975,27 +1981,27 @@ File: index.info,  Node: Functions,  Next: Académie Franc C'Aise,  Prev: Introd
 
 Functions                                                                                                                                Parameters                  Description                                                                                                                                     Benchmark*
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-‘additionner’ (https://github.com/ManiGillier/glados/blob/dev/larousse/additionner/additionner.fr)                                       ‘nombre’, ‘second_nombre’   Returns ‘nombre + second_nombre’.                                                                                                               0.086s
-‘afficher_nombre’ (https://github.com/ManiGillier/glados/blob/dev/larousse/afficher_nombre/afficher_nombre.fr)                           ‘nombre’                    Displays in the standard output the number ‘nombre’.                                                                                            0.067s
-‘carré_de’ (https://github.com/ManiGillier/glados/blob/dev/larousse/carr%C3%A9_de/carr%C3%A9_de.fr)                                      ‘nombre’                    Returns ‘nombre * nombre’.                                                                                                                      0.074s
-‘diviser’ (https://github.com/ManiGillier/glados/blob/dev/larousse/diviser/diviser.fr)                                                   ‘nombre’, ‘second_nombre’   Returns ‘nombre / second_nombre’.                                                                                                               0.060s
-‘douze’ (https://github.com/ManiGillier/glados/blob/dev/larousse/douze/douze.fr)                                                         ‘nombre’                    Returns ‘nombre / 12’ if ‘nombre’ is multiple of 12, otherwise ‘-1’.                                                                            0.069s
-‘est_en_majuscule’ (https://github.com/ManiGillier/glados/blob/dev/larousse/est_en_majuscule/est_en_majuscule.fr)                        ‘nombre’                    Returns ‘1’ if ‘nombre’ is an uppercase letter, otherwise ‘0’.                                                                                  0.063s
-‘est_en_minuscule’ (https://github.com/ManiGillier/glados/blob/dev/larousse/est_en_minuscule/est_en_minuscule.fr)                        ‘nombre’                    Returns ‘1’ if ‘nombre’ is a lowercase letter, otherwise ‘0’.                                                                                   0.060s
-‘est_négatif’ (https://github.com/ManiGillier/glados/blob/dev/larousse/est_n%C3%A9gatif/est_n%C3%A9gatif.fr)                             ‘nombre’                    Returns ‘1’ if ‘nombre’ is negative, otherwise ‘0’.                                                                                             0.070s
-‘est_premier’ (https://github.com/ManiGillier/glados/blob/dev/larousse/est_premier/est_premier.fr)                                       ‘nombre’                    Returns ‘1’ if ‘nombre’ is a prime number, otherwise ‘0’.                                                                                       0.051s
-‘fizzbuzz’ (https://github.com/ManiGillier/glados/blob/dev/larousse/fizzbuzz/fizzbuzz.fr)                                                ‘nombre’                    Displays « Fizz » if ‘nombre’ is multiple of 3, « Buzz » if multiple of 5, and « FizzBuzz » if multiple of both, otherwise displays ‘nombre’.   0.056s
-‘imprimer_peigne’ (https://github.com/ManiGillier/glados/blob/dev/larousse/imprimer_peigne/imprimer_peigne.fr)                           -                           Displays in ascending order all the smallest numbers composed of three digits.                                                                  0.220s
-‘imprimer_peigne_2’ (https://github.com/ManiGillier/glados/blob/dev/larousse/imprimer_peigne_2/imprimer_peigne_2.fr)                     -                           Displays in ascending order all the smallest numbers composed of four digits.                                                                   8.481s
-‘imprimer_peigne_nombre’ (https://github.com/ManiGillier/glados/blob/dev/larousse/imprimer_peigne_nombre/imprimer_peigne_nombre.fr)      ‘nombre’                    Displays in ascending order all the smallest numbers composed of ‘nombre’ digits.                                                               Depends
-‘max’ (https://github.com/ManiGillier/glados/blob/dev/larousse/max/max.fr)                                                               ‘nombre’, ‘second_nombre’   Returns ‘nombre’ if ‘nombre’ is superior than ‘second_nombre’, otherwise ‘second_nombre’.                                                       0.060s
-‘min’ (https://github.com/ManiGillier/glados/blob/dev/larousse/min/min.fr)                                                               ‘nombre’, ‘second_nombre’   Returns ‘second_nombre’ if ‘nombre’ is superior than ‘second_nombre’, otherwise ‘nombre’.                                                       0.092s
-‘multiplier’ (https://github.com/ManiGillier/glados/blob/dev/larousse/multiplier/multiplier.fr)                                          ‘nombre’, ‘second_nombre’   Returns ‘nombre * second_nombre’.                                                                                                               0.065s
-‘prochain_premier’ (https://github.com/ManiGillier/glados/blob/dev/larousse/prochain_premier/prochain_premier.fr)                        ‘nombre’                    Returns the first prime number greater than ‘nombre’.                                                                                           0.072s
-‘précedent’ (https://github.com/ManiGillier/glados/blob/dev/larousse/pr%C3%A9c%C3%A9dent/pr%C3%A9c%C3%A9dent.fr)                         ‘nombre’                    Returns ‘nombre - 1’.                                                                                                                           0.069s
-‘racine_carré_de’ (https://github.com/ManiGillier/glados/blob/dev/larousse/racine_carr%C3%A9_de/racine_carr%C3%A9_de.fr)                 ‘nombre’                    Returns the integer square root of ‘nombre’.                                                                                                    0.070s
-‘soustraire’ (https://github.com/ManiGillier/glados/blob/dev/larousse/soustraire/soustraire.fr)                                          ‘nombre’, ‘second_nombre’   Returns ‘nombre - second_nombre’.                                                                                                               0.090s
-‘suivant’ (https://github.com/ManiGillier/glados/blob/dev/larousse/suivant/suivant.fr)                                                   ‘nombre’                    Returns ‘nombre + 1’.                                                                                                                           0.065s
+‘additionner’ (https://github.com/ManiGillier/Franc-C/blob/dev/larousse/additionner/additionner.fr)                                       ‘nombre’, ‘second_nombre’   Returns ‘nombre + second_nombre’.                                                                                                               0.086s
+‘afficher_nombre’ (https://github.com/ManiGillier/Franc-C/blob/dev/larousse/afficher_nombre/afficher_nombre.fr)                           ‘nombre’                    Displays in the standard output the number ‘nombre’.                                                                                            0.067s
+‘carré_de’ (https://github.com/ManiGillier/Franc-C/blob/dev/larousse/carr%C3%A9_de/carr%C3%A9_de.fr)                                      ‘nombre’                    Returns ‘nombre * nombre’.                                                                                                                      0.074s
+‘diviser’ (https://github.com/ManiGillier/Franc-C/blob/dev/larousse/diviser/diviser.fr)                                                   ‘nombre’, ‘second_nombre’   Returns ‘nombre / second_nombre’.                                                                                                               0.060s
+‘douze’ (https://github.com/ManiGillier/Franc-C/blob/dev/larousse/douze/douze.fr)                                                         ‘nombre’                    Returns ‘nombre / 12’ if ‘nombre’ is multiple of 12, otherwise ‘-1’.                                                                            0.069s
+‘est_en_majuscule’ (https://github.com/ManiGillier/Franc-C/blob/dev/larousse/est_en_majuscule/est_en_majuscule.fr)                        ‘nombre’                    Returns ‘1’ if ‘nombre’ is an uppercase letter, otherwise ‘0’.                                                                                  0.063s
+‘est_en_minuscule’ (https://github.com/ManiGillier/Franc-C/blob/dev/larousse/est_en_minuscule/est_en_minuscule.fr)                        ‘nombre’                    Returns ‘1’ if ‘nombre’ is a lowercase letter, otherwise ‘0’.                                                                                   0.060s
+‘est_négatif’ (https://github.com/ManiGillier/Franc-C/blob/dev/larousse/est_n%C3%A9gatif/est_n%C3%A9gatif.fr)                             ‘nombre’                    Returns ‘1’ if ‘nombre’ is negative, otherwise ‘0’.                                                                                             0.070s
+‘est_premier’ (https://github.com/ManiGillier/Franc-C/blob/dev/larousse/est_premier/est_premier.fr)                                       ‘nombre’                    Returns ‘1’ if ‘nombre’ is a prime number, otherwise ‘0’.                                                                                       0.051s
+‘fizzbuzz’ (https://github.com/ManiGillier/Franc-C/blob/dev/larousse/fizzbuzz/fizzbuzz.fr)                                                ‘nombre’                    Displays « Fizz » if ‘nombre’ is multiple of 3, « Buzz » if multiple of 5, and « FizzBuzz » if multiple of both, otherwise displays ‘nombre’.   0.056s
+‘imprimer_peigne’ (https://github.com/ManiGillier/Franc-C/blob/dev/larousse/imprimer_peigne/imprimer_peigne.fr)                           -                           Displays in ascending order all the smallest numbers composed of three digits.                                                                  0.220s
+‘imprimer_peigne_2’ (https://github.com/ManiGillier/Franc-C/blob/dev/larousse/imprimer_peigne_2/imprimer_peigne_2.fr)                     -                           Displays in ascending order all the smallest numbers composed of four digits.                                                                   8.481s
+‘imprimer_peigne_nombre’ (https://github.com/ManiGillier/Franc-C/blob/dev/larousse/imprimer_peigne_nombre/imprimer_peigne_nombre.fr)      ‘nombre’                    Displays in ascending order all the smallest numbers composed of ‘nombre’ digits.                                                               Depends
+‘max’ (https://github.com/ManiGillier/Franc-C/blob/dev/larousse/max/max.fr)                                                               ‘nombre’, ‘second_nombre’   Returns ‘nombre’ if ‘nombre’ is superior than ‘second_nombre’, otherwise ‘second_nombre’.                                                       0.060s
+‘min’ (https://github.com/ManiGillier/Franc-C/blob/dev/larousse/min/min.fr)                                                               ‘nombre’, ‘second_nombre’   Returns ‘second_nombre’ if ‘nombre’ is superior than ‘second_nombre’, otherwise ‘nombre’.                                                       0.092s
+‘multiplier’ (https://github.com/ManiGillier/Franc-C/blob/dev/larousse/multiplier/multiplier.fr)                                          ‘nombre’, ‘second_nombre’   Returns ‘nombre * second_nombre’.                                                                                                               0.065s
+‘prochain_premier’ (https://github.com/ManiGillier/Franc-C/blob/dev/larousse/prochain_premier/prochain_premier.fr)                        ‘nombre’                    Returns the first prime number greater than ‘nombre’.                                                                                           0.072s
+‘précedent’ (https://github.com/ManiGillier/Franc-C/blob/dev/larousse/pr%C3%A9c%C3%A9dent/pr%C3%A9c%C3%A9dent.fr)                         ‘nombre’                    Returns ‘nombre - 1’.                                                                                                                           0.069s
+‘racine_carré_de’ (https://github.com/ManiGillier/Franc-C/blob/dev/larousse/racine_carr%C3%A9_de/racine_carr%C3%A9_de.fr)                 ‘nombre’                    Returns the integer square root of ‘nombre’.                                                                                                    0.070s
+‘soustraire’ (https://github.com/ManiGillier/Franc-C/blob/dev/larousse/soustraire/soustraire.fr)                                          ‘nombre’, ‘second_nombre’   Returns ‘nombre - second_nombre’.                                                                                                               0.090s
+‘suivant’ (https://github.com/ManiGillier/Franc-C/blob/dev/larousse/suivant/suivant.fr)                                                   ‘nombre’                    Returns ‘nombre + 1’.                                                                                                                           0.065s
 
    (*) Benchmark specs:
 
@@ -2033,98 +2039,98 @@ not all tests passed.
 
 
 Tag Table:
-Node: Top198
-Node: Other documentations2424
-Node: Introduction2764
-Node: Franc C reference3940
-Node: Motives4157
-Node: Inspirations4513
-Node: Linotte4979
-Node: C5515
-Node: French language6985
-Node: Language Formal Syntax (BNF)7413
-Node: Language logic16434
-Ref: *Header*16560
-Ref: *Function Declaration*16882
-Ref: The name of the function16972
-Ref: The return type of the function17135
-Ref: The parameters of the function17480
-Ref: Variables18491
-Ref: *Function Body*19965
-Ref: Assignement20534
-Ref: If21117
-Ref: Invoke22667
-Ref: Loop24673
-Ref: Return25445
-Ref: Show statements26202
-Ref: *End of Function*26899
-Ref: *Special case of 'Main' Function*26993
-Node: Bytecode reference28479
-Node: Formal syntax (BNF)28851
-Node: Instructions31149
-Node: Virtual Machine reference38716
-Node: Introduction (1)38985
-Node: Stack-Based vs Register-Based39560
-Node: Stack40821
-Ref: Stack Management41319
-Node: Initialization41530
-Node: Basic Operations41803
-Node: CallStack42204
-Node: Memory Layout42605
-Node: Function call mechanism43271
-Node: Zero flag44046
-Node: End cases44621
-Node: Franc C Compiler44971
-Node: Parameters list and long descriptions45470
-Node: FILESNAME45813
-Node: --output FILENAME46025
-Node: --no-larousse46362
-Node: --debug46724
-Node: Larousse47035
-Node: Functioning47507
-Node: Getting inputs47831
-Node: Lexing and parsing48041
-Node: Combination48531
-Node: Compilation48934
-Node: Verifications49435
-Node: Output49795
-Node: Justifications50338
-Node: Lexer & Parsing reference51522
-Node: Safety measures53211
-Node: Error list54081
-Node: Known caveats54456
-Node: Compilation reference55101
-Node: Function call parameters return value and variables56831
-Node: Safety measures (1)58206
-Node: Intended undefined behaviours59118
-Ref: Integer over/underflows59310
-Ref: Known caveats (1)60103
-Ref: Lack of static analysis60128
-Node: Readable assembly60742
-Node: Syntax of the readable assembly61078
-Node: List of instructions61486
-Node: Franc C Virtual Machine64110
-Node: Input Descriptions64374
-Node: Bytecode File Format64596
-Node: Command-Line Interface65574
-Node: Architecture Implementation66013
-Node: Memory Layout (1)66319
-Ref: Operand Stack66598
-Ref: Call Stack67404
-Ref: Registers68489
-Node: Instruction Set Overview69055
-Node: Function Call Convention69368
-Node: Exceptions List70171
-Node: Load-Time Errors70449
-Node: Runtime Errors70820
-Node: Known Caveats71445
-Node: Undefined Behaviors71663
-Node: Performance Limitations72055
-Node: Portability Issues72471
-Node: Larousse (1)72901
-Node: Introduction (motives)73085
-Node: Functions73638
-Node: Académie Franc C'Aise81510
+Node: Top195
+Node: Other documentations2415
+Node: Introduction2755
+Node: Franc C reference4204
+Node: Motives4421
+Node: Inspirations4777
+Node: Linotte5243
+Node: C5779
+Node: French language7249
+Node: Language Formal Syntax (BNF)7677
+Node: Language logic16698
+Ref: *Header*16853
+Ref: *Function Declaration*17175
+Ref: The name of the function17265
+Ref: The return type of the function17428
+Ref: The parameters of the function17773
+Ref: Variables18784
+Ref: *Function Body*20258
+Ref: Assignement20827
+Ref: If21410
+Ref: Invoke22960
+Ref: Loop24966
+Ref: Return25738
+Ref: Show statements26495
+Ref: *End of Function*27192
+Ref: *Special case of 'Main' Function*27286
+Node: Bytecode reference28743
+Node: Formal syntax (BNF)29115
+Node: Instructions31413
+Node: Virtual Machine reference38980
+Node: Introduction (1)39249
+Node: Stack-Based vs Register-Based39824
+Node: Stack41085
+Ref: Stack Management41612
+Node: Initialization41794
+Node: Basic Operations42067
+Node: CallStack42468
+Node: Memory Layout42869
+Node: Function call mechanism43535
+Node: Zero flag44310
+Node: End cases44885
+Node: Franc C Compiler45235
+Node: Parameters list and long descriptions45734
+Node: FILESNAME46077
+Node: --output FILENAME46289
+Node: --no-larousse46626
+Node: --debug46988
+Node: Larousse47299
+Node: Functioning47771
+Node: Getting inputs48095
+Node: Lexing and parsing48305
+Node: Combination48795
+Node: Compilation49198
+Node: Verifications49699
+Node: Output50059
+Node: Justifications50602
+Node: Lexer & Parsing reference51786
+Node: Safety measures53475
+Node: Error list54345
+Node: Known caveats54720
+Node: Compilation reference55365
+Node: Function call parameters return value and variables57095
+Node: Safety measures (1)58470
+Node: Intended undefined behaviours59382
+Ref: Integer over/underflows59603
+Ref: Known caveats (1)60396
+Ref: Lack of static analysis60421
+Node: Readable assembly61006
+Node: Syntax of the readable assembly61342
+Node: List of instructions61750
+Node: Franc C Virtual Machine64374
+Node: Input Descriptions64638
+Node: Bytecode File Format64860
+Node: Command-Line Interface65838
+Node: Architecture Implementation66277
+Node: Memory Layout (1)66583
+Ref: Operand Stack66891
+Ref: Call Stack67697
+Ref: Registers68782
+Node: Instruction Set Overview69319
+Node: Function Call Convention69632
+Node: Exceptions List70435
+Node: Load-Time Errors70712
+Node: Runtime Errors71083
+Node: Known Caveats71708
+Node: Undefined Behaviors71926
+Node: Performance Limitations72318
+Node: Portability Issues72734
+Node: Larousse (1)73164
+Node: Introduction (motives)73348
+Node: Functions73901
+Node: Académie Franc C'Aise81794
 
 End Tag Table
 
